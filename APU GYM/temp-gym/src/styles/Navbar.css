@@ -1,0 +1,310 @@
+/* Navbar - Fixed Header with Sticky Behavior */
+.navbar {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 0.8rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-shadow: 0 4px 30px rgba(220, 20, 60, 0.15);
+  border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+}
+
+/* Navbar Container - Responsive Flex Layout */
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* Logo Section with Icon and Text */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  position: relative;
+  padding: 0.3rem 0;
+  background: transparent;
+  border-radius: 8px;
+}
+
+/* Logo Icon */
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon svg {
+  filter: drop-shadow(0 4px 8px rgba(220, 20, 60, 0.4));
+}
+
+/* Logo Text Container */
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Logo Title - APU FITNESS */
+.logo-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Navigation Menu - Flex Layout */
+.nav-menu {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+/* Navigation Links - Styled Buttons */
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #dc143c;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.nav-link:hover {
+  color: #dc143c;
+}
+
+/* Login Button - Red CTA Style */
+.nav-link-login {
+  background: linear-gradient(135deg, #dc143c 0%, #b80f31 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 25px rgba(220, 20, 60, 0.5);
+  border: 2px solid #dc143c !important;
+  font-weight: 800;
+  padding: 0.75rem 1.2rem !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.nav-link-login::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  /* background: linear-gradient(135deg, #ff1744 0%, #a71a28 100%); */
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.nav-link-login:hover {
+  color: #fff !important;
+  box-shadow: 0 12px 35px rgba(220, 20, 60, 0.8);
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #ff1744 0%, #dc143c 100%) !important;
+  border-color: #ff1744 !important;
+}
+
+/* Hamburger Menu Toggle (Hidden on Desktop) */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+}
+
+.hamburger-menu span {
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-menu.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* Responsive Design - Tablet & Mobile */
+@media (max-width: 1024px) {
+  .navbar-container {
+    padding: 0 1.5rem;
+  }
+
+  .nav-menu {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .logo-title {
+    font-size: 1.3rem;
+  }
+  
+  .logo-icon svg {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Show hamburger menu on tablet */
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .navbar {
+    padding: 0.8rem 0;
+  }
+
+  .navbar-container {
+    flex-wrap: wrap;
+    padding: 0 1rem;
+  }
+
+  /* Mobile menu hidden by default */
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(15px);
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0;
+    border-bottom: 1px solid rgba(220, 20, 60, 0.1);
+  }
+
+  /* Show mobile menu when active */
+  .nav-menu.active {
+    max-height: 400px;
+    padding: 1rem 0;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0;
+    font-size: 0.95rem;
+  }
+
+  .nav-link-login {
+    margin: 1rem;
+    width: calc(100% - 2rem);
+    border-radius: 6px;
+  }
+
+  .logo-title {
+    font-size: 1.1rem;
+  }
+  
+  .logo-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.7rem 0;
+  }
+
+  .navbar-container {
+    padding: 0 0.8rem;
+  }
+
+  .navbar-logo {
+    gap: 0.6rem;
+  }
+  
+  .logo-title {
+    font-size: 1rem;
+  }
+  
+  .logo-icon svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 0.8rem;
+  }
+
+  .hamburger-menu span {
+    width: 20px;
+    height: 2.5px;
+  }
+}

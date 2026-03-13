@@ -1,0 +1,424 @@
+.add-trainer-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  padding: 3rem 2rem;
+}
+
+.back-button {
+  display: inline-block;
+  color: #646cff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  padding: 0.8rem 1.5rem;
+  background: rgba(100, 108, 255, 0.1);
+  border-radius: 50px;
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(100, 108, 255, 0.2);
+  transform: translateX(-5px);
+}
+
+.add-trainer-form-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3rem;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(100, 108, 255, 0.1);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.form-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  text-shadow: 
+    0 0 10px #646cff,
+    0 0 20px #646cff,
+    0 0 30px #646cff,
+    0 0 40px #646cff;
+}
+/* 
+.neon-text {
+  animation: flicker-neon 3s infinite alternate;
+} */
+
+@keyframes flicker-neon {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow:
+      0 0 10px #646cff,
+      0 0 20px #646cff,
+      0 0 30px #646cff,
+      0 0 40px #646cff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+.form-subtitle {
+  font-size: 1.1rem;
+  color: #888;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.trainer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  color: #fff;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #666;
+}
+
+.form-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #646cff;
+  box-shadow: 
+    0 0 20px rgba(100, 108, 255, 0.3),
+    inset 0 0 10px rgba(100, 108, 255, 0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23646cff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.form-select option {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+.image-upload-wrapper {
+  position: relative;
+}
+
+.form-file-input {
+  display: none;
+}
+
+.file-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  border: 2px dashed rgba(100, 108, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(100, 108, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-upload-label:hover {
+  border-color: rgba(100, 108, 255, 0.7);
+  background: rgba(100, 108, 255, 0.1);
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.2);
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  transition: transform 0.3s ease;
+}
+
+.file-upload-label:hover .upload-icon {
+  transform: scale(1.2);
+}
+
+.upload-text {
+  color: #888;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.image-preview-wrapper {
+  position: relative;
+  margin-top: 1.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 300px;
+}
+
+.image-preview {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.2);
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.remove-image-btn:hover {
+  background: rgba(255, 107, 107, 0.8);
+  transform: scale(1.1);
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.neon-button {
+  position: relative;
+  flex: 1;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #646cff 0%, #535bf2 100%);
+  color: white;
+  border: 2px solid #646cff;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  box-shadow: 
+    0 0 20px rgba(100, 108, 255, 0.5),
+    0 0 40px rgba(100, 108, 255, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.button-text {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.button-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.neon-button:not(:disabled):hover {
+  border-color: #fff;
+  box-shadow: 
+    0 0 30px rgba(100, 108, 255, 0.8),
+    0 0 60px rgba(100, 108, 255, 0.5),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.neon-button:not(:disabled):hover .button-glow {
+  width: 300px;
+  height: 300px;
+}
+
+.neon-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.neon-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cancel-button {
+  flex: 1;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.cancel-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.cancel-button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .add-trainer-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .add-trainer-form-wrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .form-title {
+    font-size: 2.2rem;
+  }
+
+  .form-subtitle {
+    font-size: 1rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .neon-button,
+  .cancel-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-trainer-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .back-button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .add-trainer-form-wrapper {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  .form-title {
+    font-size: 1.8rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-input {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .file-upload-label {
+    padding: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .upload-icon {
+    font-size: 2rem;
+  }
+
+  .upload-text {
+    font-size: 0.85rem;
+  }
+
+  .image-preview {
+    height: 250px;
+  }
+
+  .form-actions {
+    gap: 0.8rem;
+  }
+
+  .neon-button,
+  .cancel-button {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
